@@ -297,6 +297,9 @@
             margin: 10px 0;
             font-size: 14px;
         }
+        .info-section a {
+            color: #003087;
+        }
         .info-section p strong {
             color: #1f2937;
             font-weight: 500;
@@ -475,40 +478,53 @@
             <label for="insuranceSelect">Select an Insurance Company:</label>
             <select id="insuranceSelect" aria-label="Select an insurance company">
                 <option value="">-- Select an Insurance Company --</option>
+                <option value="AE">AEGON/Transamerica/Wilton Re</option>
                 <option value="AL">Allstate Life Insurance Company</option>
                 <option value="AF">American Family Mutual Insurance Co.</option>
                 <option value="AG">American General</option>
                 <option value="AM">Amica Life Insurance Company</option>
+                <option value="AT">Athene</option>
                 <option value="AU">Aurora National Life Insurance Co.</option>
                 <option value="AX">AXA Equitable</option>
-                <option value="AT">Athene</option>
                 <option value="BK">Berkshire</option>
                 <option value="BH">Brighthouse</option>
                 <option value="CL">Canada Life Assurance Company</option>
+                <option value="CI">CIGNA or LINA</option>
+                <option value="CP">Colonial Penn</option>
                 <option value="CG">Connecticut General Life Co.</option>
                 <option value="CN">Continental Life Insurance Company</option>
+                <option value="ER">Erie</option>
+                <option value="EV">Everlake Life Insurance Company</option>
                 <option value="FM">Farmers</option>
                 <option value="FG">Fidelity and Guaranty Life Insurance Co.</option>
                 <option value="FA">Fiduciary Association Benefits Co. (GABC)</option>
                 <option value="GW">Genworth</option>
                 <option value="HT">Hartford/Talcott</option>
                 <option value="IL">Independent Life Insurance Company</option>
+                <option value="VO">ING/VOYA</option>
                 <option value="IN">Insurance Company of North America</option>
+                <option value="IG">Integrity Life Insurance Company</option>
                 <option value="JH">John Hancock</option>
                 <option value="LB">Liberty</option>
+                <option value="LINA">Life Insurance Co of North America</option>
                 <option value="LN">Lincoln National</option>
                 <option value="MM">Mass Mutual</option>
                 <option value="ML">MetLife</option>
+                <option value="MON">Monarch Life Insurance Company (In Liquidation)</option>
+                <option value="NW">Nationwide</option>
                 <option value="NY">NY Life</option>
                 <option value="PL">Pacific Life</option>
+                <option value="PT">Protective Life Insurance Company</option>
                 <option value="PR">Prudential</option>
                 <option value="SN">Sentry Life Insurance Company</option>
                 <option value="SF">State Farm</option>
                 <option value="SY">Symetra</option>
+                <option value="TL">Talcott Resolution Life Insurance Company</option>
                 <option value="USNY">The United States Life Insurance Co. of NY</option>
                 <option value="TA">Transamerica</option>
                 <option value="UO">United of Omaha</option>
                 <option value="US">USAA</option>
+                <option value="WC">Wilcac Life Insurance Company f/k/a Continental Assurance Company</option>
             </select>
         </div>
 
@@ -681,121 +697,517 @@
         };
 
         const insuranceData = {
-            "AL": { name: "Allstate Life Insurance Company", notes: "Standard processing.", conferenceCalls: "No", paymentConfirmation: "Contact customer service", creditRating: "A", adminFee: "$1,000.00", requestProcedure: "requires notary" },
-            "AF": { name: "American Family Mutual Insurance Co.", notes: "Standard processing.", conferenceCalls: "No", paymentConfirmation: "Contact customer service", creditRating: "A", adminFee: "$750.00", requestProcedure: "TBD" },
-            "AG": { 
-                name: "American General", 
-                notes: "Requires additional verification. We have contacts at the law firm representing this carrier, who are helpful with verifying payment streams ('clearing pays'). Send a signed authorization to release information and benefits request form (can be completed via DocuSign), including at least the policy number and DOB (clients may be reluctant to provide SS#).", 
-                conferenceCalls: "No", 
-                paymentConfirmation: "Call 1-800-555-1234", 
-                creditRating: "A-", 
-                adminFee: "$1,250.00", 
-                requestProcedure: "original signature" 
+            "AE": {
+                name: "AEGON/Transamerica/Wilton Re",
+                notes: "Standard processing.",
+                conferenceCalls: "No",
+                paymentConfirmation: "mailed to the client",
+                creditRating: "TBD",
+                adminFee: "TBD",
+                requestProcedure: "Notarized",
+                contact: "Robin.McVeigh@Transamerica.com",
+                deliveryMethod: "mailed to the client"
             },
-            "AM": { name: "Amica Life Insurance Company", notes: "Standard processing.", conferenceCalls: "No", paymentConfirmation: "Contact customer service", creditRating: "A", adminFee: "$1,000.00", requestProcedure: "TBD" },
-            "AU": { name: "Aurora National Life Insurance Co.", notes: "Standard processing.", conferenceCalls: "No", paymentConfirmation: "Contact customer service", creditRating: "A", adminFee: "$850.00", requestProcedure: "TBD" },
-            "AX": { 
-                name: "AXA Equitable", 
-                notes: "Standard processing. To verify pays, the process is identical to United of Omaha: signatures on request forms must be ink-signed.", 
-                conferenceCalls: "No", 
-                paymentConfirmation: "Contact customer service", 
-                creditRating: "A", 
-                adminFee: "$750.00", 
-                requestProcedure: "accepts docusign" 
+            "AL": {
+                name: "Allstate Life Insurance Company",
+                notes: "Standard processing.",
+                conferenceCalls: "No",
+                paymentConfirmation: "Contact customer service",
+                creditRating: "A",
+                adminFee: "$1,000.00",
+                requestProcedure: "Notarized",
+                contact: "IBHopkinson@cozen.com",
+                deliveryMethod: "mailed to the client"
             },
-            "AT": { name: "Athene", notes: "Requires notarized documents.", conferenceCalls: "Yes", paymentConfirmation: "Email to claims@athene.com", creditRating: "A", adminFee: "$1,000.00", requestProcedure: "original signature" },
-            "BK": { 
-                name: "Berkshire", 
-                notes: "Quick processing. For Berkshire Hathaway Life Insurance Company of Nebraska/National Indemnity Company (common Berkshire payors), the process is almost identical to Hartford/Talcott: requires notarized request forms; upon receipt, they will process and send the requested docs with an updated benefits letter within a day at most.", 
-                conferenceCalls: "Yes", 
-                paymentConfirmation: "Call 1-800-555-5678", 
-                creditRating: "AA+", 
-                adminFee: "No Fee", 
-                requestProcedure: "requires notary" 
+            "AF": {
+                name: "American Family Mutual Insurance Co.",
+                notes: "Standard processing.",
+                conferenceCalls: "No",
+                paymentConfirmation: "Contact customer service",
+                creditRating: "A",
+                adminFee: "$750.00",
+                requestProcedure: "TBD"
             },
-            "BH": { name: "Brighthouse", notes: "Delays possible.", conferenceCalls: "Yes", paymentConfirmation: "Online portal", creditRating: "A-", adminFee: "$1,250.00", requestProcedure: "accepts docusign" },
-            "CL": { name: "Canada Life Assurance Company", notes: "Standard processing.", conferenceCalls: "No", paymentConfirmation: "Contact customer service", creditRating: "A", adminFee: "$250.00", requestProcedure: "requires notary" },
-            "CG": { name: "Connecticut General Life Co.", notes: "Standard processing.", conferenceCalls: "No", paymentConfirmation: "Contact customer service", creditRating: "A", adminFee: "$750.00", requestProcedure: "TBD" },
-            "CN": { name: "Continental Life Insurance Company", notes: "Standard processing.", conferenceCalls: "No", paymentConfirmation: "Contact customer service", creditRating: "A", adminFee: "$1,200.00", requestProcedure: "TBD" },
-            "FM": { 
-                name: "Farmers", 
-                notes: "Policyholder must initiate. For Farmers New World Life Insurance Company, we have contacts at the law firm representing this carrier, who are helpful with verifying payment streams ('clearing pays'). Send a signed authorization to release information and benefits request form (can be completed via DocuSign), including at least the policy number and DOB (clients may be reluctant to provide SS#).", 
-                conferenceCalls: "Yes", 
-                paymentConfirmation: "Call 1-800-555-9012", 
-                creditRating: "A", 
-                adminFee: "$750.00", 
-                requestProcedure: "requires notary" 
+            "AG": {
+                name: "American General",
+                notes: "Requires additional verification. We have contacts at the law firm representing this carrier, who are helpful with verifying payment streams ('clearing pays'). Send a signed authorization to release information and benefits request form (can be completed via DocuSign), including at least the policy number and DOB (clients may be reluctant to provide SS#).",
+                conferenceCalls: "No",
+                paymentConfirmation: "Call 1-800-555-1234",
+                creditRating: "A-",
+                adminFee: "$1,250.00",
+                requestProcedure: "DocuSign",
+                contact: "ryan.phipps@mhllp.com",
+                deliveryMethod: "Will confirm pays with us via email"
             },
-            "FG": { name: "Fidelity and Guaranty Life Insurance Co.", notes: "Standard processing.", conferenceCalls: "No", paymentConfirmation: "Contact customer service", creditRating: "A", adminFee: "$900.00", requestProcedure: "TBD" },
-            "FA": { name: "Fiduciary Association Benefits Co. (GABC)", notes: "Standard processing.", conferenceCalls: "No", paymentConfirmation: "Contact customer service", creditRating: "A", adminFee: "$1,500.00", requestProcedure: "original signature" },
-            "GW": { name: "Genworth", notes: "Extended review for large settlements.", conferenceCalls: "Yes", paymentConfirmation: "Fax to 1-888-555-3456", creditRating: "BBB+", adminFee: "$750.00", requestProcedure: "original signature" },
-            "HT": { 
-                name: "Hartford/Talcott", 
-                notes: "Requires court approval. Requires notarized request forms; upon receipt, Hartford/Talcott will process and send the requested annuity & settlement docs, with an updated benefits letter, within a day at most.", 
-                conferenceCalls: "Yes", 
-                paymentConfirmation: "Mail to Hartford office", 
-                creditRating: "A", 
-                adminFee: "$1,500.00", 
-                requestProcedure: "requires notary" 
+            "AM": {
+                name: "Amica Life Insurance Company",
+                notes: "Standard processing.",
+                conferenceCalls: "No",
+                paymentConfirmation: "Contact customer service",
+                creditRating: "A",
+                adminFee: "$1,000.00",
+                requestProcedure: "TBD"
             },
-            "IL": { name: "Independent Life Insurance Company", notes: "Standard processing.", conferenceCalls: "No", paymentConfirmation: "Contact customer service", creditRating: "A", adminFee: "$1,200.00", requestProcedure: "TBD" },
-            "IN": { name: "Insurance Company of North America", notes: "Standard processing.", conferenceCalls: "No", paymentConfirmation: "Contact customer service", creditRating: "A", adminFee: "$1,000.00", requestProcedure: "TBD" },
-            "JH": { 
-                name: "John Hancock", 
-                notes: "Fast track for small claims. The process is similar to Prudential: the benefits request letter must contain the policy number, DOB, and SS#. These can be completed via DocuSign, and UW will email or fax them to request the annuity & settlement docs. Turnaround time for an updated benefits letter varies between 1 day to 5-7 days, case by case.", 
-                conferenceCalls: "No", 
-                paymentConfirmation: "Online portal", 
-                creditRating: "AA", 
-                adminFee: "$1,000.00 for first deal, $1,350.00 for all subsequent deals", 
-                requestProcedure: "accepts docusign" 
+            "AT": {
+                name: "Athene",
+                notes: "Requires notarized documents.",
+                conferenceCalls: "Yes",
+                paymentConfirmation: "Email to claims@athene.com",
+                creditRating: "A",
+                adminFee: "$1,000.00",
+                requestProcedure: "Notarized",
+                contact: "JeniferSmith@cozen.com",
+                deliveryMethod: "mailed to the client and Athene will fax on CC"
             },
-            "LB": { name: "Liberty", notes: "Policy review takes 3-5 days.", conferenceCalls: "No", paymentConfirmation: "Email confirmation", creditRating: "A-", adminFee: "$850.00", requestProcedure: "requires notary" },
-            "LN": { name: "Lincoln National", notes: "Standard processing.", conferenceCalls: "No", paymentConfirmation: "Contact customer service", creditRating: "A", adminFee: "$850.00", requestProcedure: "TBD" },
-            "MM": { name: "Mass Mutual", notes: "Requires detailed payment history.", conferenceCalls: "Yes", paymentConfirmation: "Call 1-800-555-7890", creditRating: "AA+", adminFee: "$750.00", requestProcedure: "original signature" },
-            "ML": { name: "MetLife", notes: "Processing may take extra time.", conferenceCalls: "Yes", paymentConfirmation: "Online portal or email", creditRating: "AA-", adminFee: "$1,250.00", requestProcedure: "requires notary" },
-            "NY": { name: "NY Life", notes: "Strict documentation standards.", conferenceCalls: "No", paymentConfirmation: "Online portal", creditRating: "AA+", adminFee: "$1,000.00", requestProcedure: "original signature" },
-            "PL": { name: "Pacific Life", notes: "Needs signed consent form.", conferenceCalls: "Yes", paymentConfirmation: "Fax to 1-888-555-5678", creditRating: "A+", adminFee: "$950.00", requestProcedure: "original signature" },
-            "PR": { 
-                name: "Prudential", 
-                notes: "May require additional signatures. The benefits request letter must contain the policy number, DOB, and SS#. These can be completed via DocuSign, and UW will email or fax them to Prudential to request the annuity & settlement docs. Prudential takes 48-72 hours at most to fulfill the requests and send the docs back.", 
-                conferenceCalls: "No", 
-                paymentConfirmation: "Fax to 1-888-555-9012", 
-                creditRating: "AA-", 
-                adminFee: "$750.00 or $865.00", 
-                requestProcedure: "accepts docusign" 
+            "AU": {
+                name: "Aurora National Life Insurance Co.",
+                notes: "Standard processing.",
+                conferenceCalls: "No",
+                paymentConfirmation: "Contact customer service",
+                creditRating: "A",
+                adminFee: "$850.00",
+                requestProcedure: "Notarized",
+                contact: "Sstauss@cozen.com",
+                deliveryMethod: "mailed or emailed to the client"
             },
-            "SN": { name: "Sentry Life Insurance Company", notes: "Standard processing.", conferenceCalls: "No", paymentConfirmation: "Contact customer service", creditRating: "A", adminFee: "$750.00", requestProcedure: "TBD" },
-            "SF": { name: "State Farm", notes: "Simple process for standard claims.", conferenceCalls: "No", paymentConfirmation: "Call 1-800-555-3456", creditRating: "AA", adminFee: "$750.00", requestProcedure: "requires notary" },
-            "SY": { name: "Symetra", notes: "Requires policyholder affidavit.", conferenceCalls: "Yes", paymentConfirmation: "Email to support@symetra.com", creditRating: "A", adminFee: "Guaranteed - $1,500.00, Life Contingent - $3,210.00", requestProcedure: "requires notary" },
-            "USNY": { 
-                name: "The United States Life Insurance Co. of NY", 
-                notes: "Standard processing. Also known as 'AIG-NY'. We have contacts at the law firm representing this carrier, who are helpful with verifying payment streams ('clearing pays'). Send a signed authorization to release information and benefits request form (can be completed via DocuSign), including at least the policy number and DOB (clients may be reluctant to provide SS#).", 
-                conferenceCalls: "No", 
-                paymentConfirmation: "Contact customer service", 
-                creditRating: "A", 
-                adminFee: "$1,250.00", 
-                requestProcedure: "TBD" 
+            "AX": {
+                name: "AXA Equitable",
+                notes: "Standard processing. To verify pays, the process is identical to United of Omaha: signatures on request forms must be ink-signed.",
+                conferenceCalls: "No",
+                paymentConfirmation: "Contact customer service",
+                creditRating: "A",
+                adminFee: "$750.00",
+                requestProcedure: "Handwritten signature",
+                contact: "akwilliams@grsm.com",
+                deliveryMethod: "Will confirm pays with us via email"
             },
-            "TA": { name: "Transamerica", notes: "Submit policy copy with application.", conferenceCalls: "No", paymentConfirmation: "Mail to PO Box 1234", creditRating: "A", adminFee: "$1,100.00", requestProcedure: "original signature" },
-            "UO": { 
-                name: "United of Omaha", 
-                notes: "Processing time varies. United of Omaha will verify pays (we have their legal and customer service department contacts), but signatures on the request forms must be ink-signed.", 
-                conferenceCalls: "No", 
-                paymentConfirmation: "Mail to Omaha office", 
-                creditRating: "A+", 
-                adminFee: "$750.00", 
-                requestProcedure: "TBD" 
+            "BK": {
+                name: "Berkshire",
+                notes: "Quick processing. For Berkshire Hathaway Life Insurance Company of Nebraska/National Indemnity Company (common Berkshire payors), the process is almost identical to Hartford/Talcott: requires notarized request forms; upon receipt, they will process and send the requested docs with an updated benefits letter within a day at most.",
+                conferenceCalls: "Yes",
+                paymentConfirmation: "Call 1-800-555-5678",
+                creditRating: "AA+",
+                adminFee: "No Fee",
+                requestProcedure: "Notarized",
+                contact: "annuities@bhstructures.com",
+                deliveryMethod: "will fax or email docs directly to us."
             },
-            "US": { 
-                name: "USAA", 
-                notes: "Military verification may be needed. We have contacts at the law firm representing this carrier, who are helpful with verifying payment streams ('clearing pays'). Send a signed authorization to release information and benefits request form (can be completed via DocuSign), including at least the policy number and DOB (clients may be reluctant to provide SS#).", 
-                conferenceCalls: "No", 
-                paymentConfirmation: "Online portal", 
-                creditRating: "AA+", 
-                adminFee: "TBD", 
-                requestProcedure: "TBD" 
+            "BH": {
+                name: "Brighthouse",
+                notes: "Delays possible.",
+                conferenceCalls: "Yes",
+                paymentConfirmation: "Online portal",
+                creditRating: "A-",
+                adminFee: "$1,250.00",
+                requestProcedure: "Notarized",
+                contact: "BHFRequests@brighthousefinancial.com",
+                deliveryMethod: "mailed or emailed to the client"
+            },
+            "CL": {
+                name: "Canada Life Assurance Company",
+                notes: "Standard processing.",
+                conferenceCalls: "No",
+                paymentConfirmation: "Contact customer service",
+                creditRating: "A",
+                adminFee: "$250.00",
+                requestProcedure: "requires notary"
+            },
+            "CI": {
+                name: "CIGNA or LINA",
+                notes: "Standard processing.",
+                conferenceCalls: "No",
+                paymentConfirmation: "mailed to the client",
+                creditRating: "TBD",
+                adminFee: "TBD",
+                requestProcedure: "Notarized",
+                contact: "sandra.jones@dentons.com",
+                deliveryMethod: "mailed to the client"
+            },
+            "CP": {
+                name: "Colonial Penn",
+                notes: "Standard processing.",
+                conferenceCalls: "No",
+                paymentConfirmation: "mailed or emailed to the client",
+                creditRating: "TBD",
+                adminFee: "TBD",
+                requestProcedure: "Notarized",
+                contact: "Shelly.Hitch@CNOinc.com",
+                deliveryMethod: "mailed or emailed to the client"
+            },
+            "CG": {
+                name: "Connecticut General Life Co.",
+                notes: "Standard processing.",
+                conferenceCalls: "No",
+                paymentConfirmation: "Contact customer service",
+                creditRating: "A",
+                adminFee: "$750.00",
+                requestProcedure: "TBD"
+            },
+            "CN": {
+                name: "Continental Life Insurance Company",
+                notes: "Standard processing.",
+                conferenceCalls: "Yes",
+                paymentConfirmation: "Contact customer service",
+                creditRating: "A",
+                adminFee: "$1,200.00",
+                requestProcedure: "Notarized",
+                contact: "Sstauss@cozen.com",
+                deliveryMethod: "will fax or email docs directly to us."
+            },
+            "ER": {
+                name: "Erie",
+                notes: "Standard processing.",
+                conferenceCalls: "Yes",
+                paymentConfirmation: "will fax or email docs directly to us.",
+                creditRating: "TBD",
+                adminFee: "TBD",
+                requestProcedure: "Notarized",
+                contact: "teb@goldbergkatzman.com",
+                deliveryMethod: "will fax or email docs directly to us."
+            },
+            "EV": {
+                name: "Everlake Life Insurance Company",
+                notes: "Standard processing.",
+                conferenceCalls: "No",
+                paymentConfirmation: "mailed or emailed to the client",
+                creditRating: "TBD",
+                adminFee: "TBD",
+                requestProcedure: "Notarized",
+                contact: "IBHopkinson@cozen.com",
+                deliveryMethod: "mailed or emailed to the client"
+            },
+            "FM": {
+                name: "Farmers",
+                notes: "Policyholder must initiate. For Farmers New World Life Insurance Company, we have contacts at the law firm representing this carrier, who are helpful with verifying payment streams ('clearing pays'). Send a signed authorization to release information and benefits request form (can be completed via DocuSign), including at least the policy number and DOB (clients may be reluctant to provide SS#).",
+                conferenceCalls: "Yes",
+                paymentConfirmation: "Call 1-800-555-9012",
+                creditRating: "A",
+                adminFee: "$750.00",
+                requestProcedure: "DocuSign",
+                contact: "kade.rhodes@mhllp.com",
+                deliveryMethod: "Will confirm pays with us via email"
+            },
+            "FG": {
+                name: "Fidelity and Guaranty Life Insurance Co.",
+                notes: "Standard processing.",
+                conferenceCalls: "Yes, but not reliable",
+                paymentConfirmation: "Contact customer service",
+                creditRating: "A",
+                adminFee: "$900.00",
+                requestProcedure: "Notarized",
+                contact: "RBrown@RKWlawgroup.com",
+                deliveryMethod: "will fax or email docs directly to us."
+            },
+            "FA": {
+                name: "Fiduciary Association Benefits Co. (GABC)",
+                notes: "Standard processing.",
+                conferenceCalls: "Yes",
+                paymentConfirmation: "Contact customer service",
+                creditRating: "A",
+                adminFee: "$1,500.00",
+                requestProcedure: "Notarized",
+                contact: "GABCpaclifetransfers@cozen.com",
+                deliveryMethod: "will fax or email docs directly to us."
+            },
+            "GW": {
+                name: "Genworth",
+                notes: "Extended review for large settlements.",
+                conferenceCalls: "Yes",
+                paymentConfirmation: "Fax to 1-888-555-3456",
+                creditRating: "BBB+",
+                adminFee: "$750.00",
+                requestProcedure: "DocuSign",
+                contact: "Genworth.SPIAResolutionInbox@genworth.com",
+                deliveryMethod: "mailed or emailed to the client"
+            },
+            "HT": {
+                name: "Hartford/Talcott",
+                notes: "Requires court approval. Requires notarized request forms; upon receipt, Hartford/Talcott will process and send the requested annuity & settlement docs, with an updated benefits letter, within a day at most.",
+                conferenceCalls: "Yes",
+                paymentConfirmation: "Mail to Hartford office",
+                creditRating: "A",
+                adminFee: "$1,500.00",
+                requestProcedure: "Notarized",
+                contact: "SSCompliance@cognisurance.com",
+                deliveryMethod: "will fax or email docs directly to us."
+            },
+            "IL": {
+                name: "Independent Life Insurance Company",
+                notes: "Standard processing.",
+                conferenceCalls: "No",
+                paymentConfirmation: "Contact customer service",
+                creditRating: "A",
+                adminFee: "$1,200.00",
+                requestProcedure: "TBD"
+            },
+            "VO": {
+                name: "ING/VOYA",
+                notes: "Standard processing.",
+                conferenceCalls: "No",
+                paymentConfirmation: "mailed or emailed to the client",
+                creditRating: "TBD",
+                adminFee: "TBD",
+                requestProcedure: "Notarized",
+                contact: "linda.codrington@voya.com; ruth.robin@voya.com",
+                deliveryMethod: "mailed or emailed to the client"
+            },
+            "IN": {
+                name: "Insurance Company of North America",
+                notes: "Standard processing.",
+                conferenceCalls: "No",
+                paymentConfirmation: "Contact customer service",
+                creditRating: "A",
+                adminFee: "$1,000.00",
+                requestProcedure: "TBD"
+            },
+            "IG": {
+                name: "Integrity Life Insurance Company",
+                notes: "Standard processing.",
+                conferenceCalls: "No",
+                paymentConfirmation: "mailed or emailed to the client",
+                creditRating: "TBD",
+                adminFee: "TBD",
+                requestProcedure: "Notarized",
+                contact: "angie.carter@westernsouthernlife.com",
+                deliveryMethod: "mailed or emailed to the client"
+            },
+            "JH": {
+                name: "John Hancock",
+                notes: "Fast track for small claims. The process is similar to Prudential: the benefits request letter must contain the policy number, DOB, and SS#. These can be completed via DocuSign, and UW will email or fax them to request the annuity & settlement docs. Turnaround time for an updated benefits letter varies between 1 day to 5-7 days, case by case.",
+                conferenceCalls: "No",
+                paymentConfirmation: "Online portal",
+                creditRating: "AA",
+                adminFee: "$1,000.00 for first deal, $1,350.00 for all subsequent deals",
+                requestProcedure: "DocuSign",
+                contact: "Sstauss@cozen.com",
+                deliveryMethod: "will fax or email docs directly to us."
+            },
+            "LB": {
+                name: "Liberty",
+                notes: "Policy review takes 3-5 days.",
+                conferenceCalls: "No",
+                paymentConfirmation: "Email confirmation",
+                creditRating: "A-",
+                adminFee: "$850.00",
+                requestProcedure: "Notarized",
+                contact: "sandra.jones@dentons.com",
+                deliveryMethod: "mailed or emailed to the client"
+            },
+            "LINA": {
+                name: "Life Insurance Co of North America",
+                notes: "Standard processing.",
+                conferenceCalls: "No",
+                paymentConfirmation: "mailed or emailed to the client",
+                creditRating: "TBD",
+                adminFee: "TBD",
+                requestProcedure: "Notarized",
+                contact: "sandra.jones@dentons.com",
+                deliveryMethod: "mailed or emailed to the client"
+            },
+            "LN": {
+                name: "Lincoln National",
+                notes: "Standard processing.",
+                conferenceCalls: "No",
+                paymentConfirmation: "Contact customer service",
+                creditRating: "A",
+                adminFee: "$850.00",
+                requestProcedure: "Notarized",
+                contact: "sandra.jones@dentons.com",
+                deliveryMethod: "mailed or emailed to the client"
+            },
+            "MM": {
+                name: "Mass Mutual",
+                notes: "Requires detailed payment history.",
+                conferenceCalls: "Yes",
+                paymentConfirmation: "Call 1-800-555-7890",
+                creditRating: "AA+",
+                adminFee: "$750.00",
+                requestProcedure: "Handwritten signature",
+                contact: "rwiner@massmutual.com",
+                deliveryMethod: "will fax or email docs directly to us."
+            },
+            "ML": {
+                name: "MetLife",
+                notes: "Processing may take extra time.",
+                conferenceCalls: "Yes",
+                paymentConfirmation: "Online portal or email",
+                creditRating: "AA-",
+                adminFee: "$1,250.00",
+                requestProcedure: "DocuSign",
+                contact: "arsdocuments@metlife.com",
+                deliveryMethod: "mailed or emailed to the client"
+            },
+            "MON": {
+                name: "Monarch Life Insurance Company (In Liquidation)",
+                notes: "Standard processing.",
+                conferenceCalls: "No",
+                paymentConfirmation: "mailed or emailed to the client",
+                creditRating: "TBD",
+                adminFee: "TBD",
+                requestProcedure: "Notarized",
+                contact: "l.stjean@monarchlife.com",
+                deliveryMethod: "mailed or emailed to the client"
+            },
+            "NW": {
+                name: "Nationwide",
+                notes: "Standard processing.",
+                conferenceCalls: "Yes",
+                paymentConfirmation: "will fax or email docs directly to us.",
+                creditRating: "TBD",
+                adminFee: "TBD",
+                requestProcedure: "Notarized",
+                contact: "MCQUAD1@nationwide.com",
+                deliveryMethod: "will fax or email docs directly to us."
+            },
+            "NY": {
+                name: "NY Life",
+                notes: "Strict documentation standards.",
+                conferenceCalls: "No",
+                paymentConfirmation: "Online portal",
+                creditRating: "AA+",
+                adminFee: "$1,000.00",
+                requestProcedure: "Notarized",
+                contact: "JeniferSmith@cozen.com",
+                deliveryMethod: "mailed or emailed to the client"
+            },
+            "PL": {
+                name: "Pacific Life",
+                notes: "Needs signed consent form.",
+                conferenceCalls: "Yes",
+                paymentConfirmation: "Fax to 1-888-555-5678",
+                creditRating: "A+",
+                adminFee: "$950.00",
+                requestProcedure: "Notarized",
+                contact: "Jgoebeler@cozen.com",
+                deliveryMethod: "will fax or email docs directly to us."
+            },
+            "PT": {
+                name: "Protective Life Insurance Company",
+                notes: "Standard processing.",
+                conferenceCalls: "No",
+                paymentConfirmation: "mailed or emailed to the client",
+                creditRating: "TBD",
+                adminFee: "TBD",
+                requestProcedure: "Handwritten signature",
+                contact: "CIAnnuities@protective.com",
+                deliveryMethod: "mailed or emailed to the client"
+            },
+            "PR": {
+                name: "Prudential",
+                notes: "May require additional signatures. The benefits request letter must contain the policy number, DOB, and SS#. These can be completed via DocuSign, and UW will email or fax them to Prudential to request the annuity & settlement docs. Prudential takes 48-72 hours at most to fulfill the requests and send the docs back.",
+                conferenceCalls: "No",
+                paymentConfirmation: "Fax to 1-888-555-9012",
+                creditRating: "AA-",
+                adminFee: "$750.00 or $865.00",
+                requestProcedure: "DocuSign",
+                contact: "DRBE@stevenslee.com",
+                deliveryMethod: "will fax or email docs directly to us."
+            },
+            "SN": {
+                name: "Sentry Life Insurance Company",
+                notes: "Standard processing.",
+                conferenceCalls: "No",
+                paymentConfirmation: "Contact customer service",
+                creditRating: "A",
+                adminFee: "$750.00",
+                requestProcedure: "TBD"
+            },
+            "SF": {
+                name: "State Farm",
+                notes: "Simple process for standard claims.",
+                conferenceCalls: "No",
+                paymentConfirmation: "Call 1-800-555-3456",
+                creditRating: "AA",
+                adminFee: "$750.00",
+                requestProcedure: "requires notary"
+            },
+            "SY": {
+                name: "Symetra",
+                notes: "Requires policyholder affidavit.",
+                conferenceCalls: "Yes",
+                paymentConfirmation: "Email to support@symetra.com",
+                creditRating: "A",
+                adminFee: "Guaranteed - $1,500.00, Life Contingent - $3,210.00",
+                requestProcedure: "Notarized",
+                contact: "tia.hilliard@symetra.com",
+                deliveryMethod: "will fax or email docs directly to us."
+            },
+            "TL": {
+                name: "Talcott Resolution Life Insurance Company",
+                notes: "Standard processing.",
+                conferenceCalls: "Yes",
+                paymentConfirmation: "will fax or email docs directly to us.",
+                creditRating: "TBD",
+                adminFee: "TBD",
+                requestProcedure: "Notarized",
+                contact: "SSCompliance@cognisurance.com",
+                deliveryMethod: "will fax or email docs directly to us."
+            },
+            "USNY": {
+                name: "The United States Life Insurance Co. of NY",
+                notes: "Standard processing. Also known as 'AIG-NY'. We have contacts at the law firm representing this carrier, who are helpful with verifying payment streams ('clearing pays'). Send a signed authorization to release information and benefits request form (can be completed via DocuSign), including at least the policy number and DOB (clients may be reluctant to provide SS#).",
+                conferenceCalls: "No",
+                paymentConfirmation: "Contact customer service",
+                creditRating: "A",
+                adminFee: "$1,250.00",
+                requestProcedure: "DocuSign",
+                contact: "ryan.phipps@mhllp.com",
+                deliveryMethod: "Will confirm pays with us via email"
+            },
+            "TA": {
+                name: "Transamerica",
+                notes: "Submit policy copy with application.",
+                conferenceCalls: "No",
+                paymentConfirmation: "Mail to PO Box 1234",
+                creditRating: "A",
+                adminFee: "$1,100.00",
+                requestProcedure: "Notarized",
+                contact: "nicole.hillers@transamerica.com",
+                deliveryMethod: "mailed or emailed to the client"
+            },
+            "UO": {
+                name: "United of Omaha",
+                notes: "Processing time varies. United of Omaha will verify pays (we have their legal and customer service department contacts), but signatures on the request forms must be ink-signed.",
+                conferenceCalls: "Yes",
+                paymentConfirmation: "Mail to Omaha office",
+                creditRating: "A+",
+                adminFee: "$750.00",
+                requestProcedure: "Handwritten signature",
+                contact: "carla.engel@mutualofomaha.com",
+                deliveryMethod: "will fax or email docs directly to us."
+            },
+            "US": {
+                name: "USAA",
+                notes: "Military verification may be needed. We have contacts at the law firm representing this carrier, who are helpful with verifying payment streams ('clearing pays'). Send a signed authorization to release information and benefits request form (can be completed via DocuSign), including at least the policy number and DOB (clients may be reluctant to provide SS#).",
+                conferenceCalls: "Yes",
+                paymentConfirmation: "Online portal",
+                creditRating: "AA+",
+                adminFee: "TBD",
+                requestProcedure: "DocuSign",
+                contact: "kade.rhodes@mhllp.com",
+                deliveryMethod: "Will confirm pays with us via email"
+            },
+            "WC": {
+                name: "Wilcac Life Insurance Company f/k/a Continental Assurance Company",
+                notes: "Standard processing.",
+                conferenceCalls: "No",
+                paymentConfirmation: "mailed or emailed to the client",
+                creditRating: "TBD",
+                adminFee: "TBD",
+                requestProcedure: "Notarized",
+                contact: "sandra.jones@dentons.com",
+                deliveryMethod: "mailed or emailed to the client"
             }
         };
+
+
+        function formatContactLinks(contact) {
+            if (!contact) return "Not listed";
+            return contact.split(/[;,]/).map(part => part.trim()).filter(Boolean).map(email => {
+                const safe = email.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;");
+                return '<a href="mailto:' + encodeURIComponent(email) + '">' + safe + "</a>";
+            }).join(", ");
+        }
 
         // Define parseFee globally
         function parseFee(feeStr) {
@@ -1105,12 +1517,14 @@
                         </div>
                         <div class="section-content">
                             <p><strong>Processing Notes:</strong> ${insData.notes}</p>
-                            <p><strong>Does Conference Calls:</strong> ${insData.conferenceCalls} <span class="tooltip">?<span class="tooltiptext">Indicates whether the insurance company requires conference calls to confirm payment details.</span></span></p>
+                            <p><strong>Contact:</strong> ${formatContactLinks(insData.contact)}</p>
+                            <p><strong>Conference Call:</strong> ${insData.conferenceCalls} <span class="tooltip">?<span class="tooltiptext">Indicates whether the insurance company requires conference calls to confirm payment details.</span></span></p>
                             <p><strong>How to Confirm Payments:</strong> ${insData.paymentConfirmation}</p>
                             <p><strong>Credit Rating:</strong> ${insData.creditRating}</p>
                             <p><strong>Admin Fee:</strong> ${insData.adminFee}</p>
                             ${allowSplitsHtml}
                             <p><strong>Request Procedure:</strong> ${insData.requestProcedure} <span class="tooltip">?<span class="tooltiptext">Outlines the method for submitting requests, e.g., requiring a notary or accepting DocuSign.</span></span></p>
+                            <p><strong>Delivery Method:</strong> ${insData.deliveryMethod || "Not listed"}</p>
                         </div>
                     `;
                     insuranceInfo.style.display = "block";
