@@ -69,6 +69,27 @@
         .sidebar ul li a:hover {
             color: #002060;
         }
+        .sidebar .advance-note {
+            display: block;
+            margin-top: 6px;
+            color: #991b1b;
+            font-size: 12px;
+            font-weight: 600;
+            line-height: 1.3;
+        }
+        .advance-warning {
+            margin: 0 0 12px;
+            padding: 12px 14px;
+            border: 2px solid #b91c1c;
+            border-radius: 6px;
+            background-color: #fef2f2;
+        }
+        .advance-warning p {
+            margin: 0;
+            color: #991b1b;
+            font-size: 15px;
+            font-weight: 600;
+        }
 
         /* Sidebar Toggle Button */
         .sidebar-toggle {
@@ -403,7 +424,7 @@
 <div class="sidebar" id="sidebar">
     <h3>Quick Links</h3>
     <ul>
-        <li><a href="https://cbcsettlementfundings-my.sharepoint.com/:w:/g/personal/jrairigh_cbcsettlementfunding_com/EW5Qiva7E21JkbyIQax_C0MBIIiZNey8mg1l_u4FjxFvdQ?e=UOaht5" target="_blank" title="Download Advance Document"><i class="fas fa-file-alt"></i> Advance Document</a></li>
+        <li><a href="https://cbcsettlementfundings-my.sharepoint.com/:w:/g/personal/jrairigh_cbcsettlementfunding_com/EW5Qiva7E21JkbyIQax_C0MBIIiZNey8mg1l_u4FjxFvdQ?e=UOaht5" target="_blank" title="Download Advance Document"><i class="fas fa-file-alt"></i> Advance Document</a><span class="advance-note">No advances in MD or MN</span></li>
         <li><a href="https://cbcsettlementfundings-my.sharepoint.com/:b:/g/personal/jrairigh_cbcsettlementfunding_com/EceYDgEAuFFAsfhP8Bon9hABgCG3KMfmjaqWk-kXsgCiBQ?e=aKI9sk" target="_blank" title="Download Fasano Document"><i class="fas fa-file-alt"></i> Fasano Document</a></li>
         <li><a href="https://cbcsettlementfundings-my.sharepoint.com/:w:/g/personal/jrairigh_cbcsettlementfunding_com/EcfbEWrE5uFNk7rQ_vbiyuEBPB2Tx14mp6nGhSZMUMKgjw?e=dZl12V" target="_blank" title="Download Authorization to Release Information"><i class="fas fa-file-alt"></i> Authorization to Release Information</a></li>
         <li><a href="https://cbcsettlementfundings-my.sharepoint.com/:w:/g/personal/jrairigh_cbcsettlementfunding_com/EZGgcilwEdBHmnBywjSFM3ABdyIxBmjDIfvvk33fdfgP_A?e=0AkBOR" target="_blank" title="Download Best Interest Declaration"><i class="fas fa-file-alt"></i> Best Interest Declaration</a></li>
@@ -600,10 +621,10 @@
             "KY": { rateCap: "None but if possible stay under 24.99%", requiresIPA: "No", requiresAffDec: "No", noPoachState: "No", additionalNotes: "", legalCounsel: "Kevin Mack", expectedLegalFee: "$2700", holdTime: "N/A" },
             "LA": { rateCap: "None but if possible stay under 24.99%", requiresIPA: "Yes", requiresAffDec: "No", noPoachState: "Yes", additionalNotes: "", legalCounsel: "John Toerner", expectedLegalFee: "$3000", holdTime: "10" },
             "ME": { rateCap: "None but if possible stay under 24.99%", requiresIPA: "Yes", requiresAffDec: "No", noPoachState: "No", additionalNotes: "", legalCounsel: "Gray & Palmer", expectedLegalFee: "$2200", holdTime: "10" },
-            "MD": { rateCap: "None but if possible stay under 24.99%", requiresIPA: "Yes", requiresAffDec: "No", noPoachState: "No", additionalNotes: "", legalCounsel: "McMillan Metro (Elyse & Jose)", expectedLegalFee: "$2500", holdTime: "10" },
+            "MD": { rateCap: "None but if possible stay under 24.99%", requiresIPA: "Yes", requiresAffDec: "No", noPoachState: "No", additionalNotes: "", legalCounsel: "McMillan Metro (Elyse & Jose)", expectedLegalFee: "$2500", holdTime: "10", noAdvances: true },
             "MA": { rateCap: "None but if possible stay under 24.99%", requiresIPA: "No", requiresAffDec: "No", noPoachState: "No", additionalNotes: "", legalCounsel: "Doug Evans", expectedLegalFee: "$3000", holdTime: "10" },
             "MI": { rateCap: "25%", requiresIPA: "No", requiresAffDec: "No", noPoachState: "No", additionalNotes: "", legalCounsel: "Mack & Tragos", expectedLegalFee: "$2500", holdTime: "N/A" },
-            "MN": { rateCap: "None but if possible stay under 24.99%", requiresIPA: "No", requiresAffDec: "Aff", noPoachState: "Yes", additionalNotes: "", legalCounsel: "Katrina Turman", expectedLegalFee: "$2750", holdTime: "10" },
+            "MN": { rateCap: "None but if possible stay under 24.99%", requiresIPA: "No", requiresAffDec: "Aff", noPoachState: "Yes", additionalNotes: "", legalCounsel: "Katrina Turman", expectedLegalFee: "$2750", holdTime: "10", noAdvances: true },
             "MS": { rateCap: "None but if possible stay under 24.99%", requiresIPA: "No", requiresAffDec: "No", noPoachState: "No", additionalNotes: "", legalCounsel: "Eric Dillon", expectedLegalFee: "$2100", holdTime: "3" },
             "MO": { rateCap: "None but if possible stay under 24.99%", requiresIPA: "No", requiresAffDec: "No", noPoachState: "No", additionalNotes: "", legalCounsel: "Amber Steinbeck", expectedLegalFee: "$2300", holdTime: "10" },
             "MT": { rateCap: "None but if possible stay under 24.99%", requiresIPA: "No", requiresAffDec: "No", noPoachState: "No", additionalNotes: "", legalCounsel: "Christopher Betchie", expectedLegalFee: "$3000", holdTime: "3" },
@@ -1474,12 +1495,18 @@
                     }
                     holdTimeDisplay += ` <span class="tooltip">?<span class="tooltiptext">number of days the state requires the client to take to make sure they're 100% comfortable with this transfer</span></span>`;
 
+                    const stateName = document.getElementById("stateSelect").options[document.getElementById("stateSelect").selectedIndex].text;
+                    const advanceWarning = data.noAdvances
+                        ? `<div class="advance-warning" role="alert"><p>CBC cannot advance customers in ${stateName}.</p></div>`
+                        : "";
+
                     stateInfo.innerHTML = `
                         <div class="section-header" onclick="toggleSection('stateInfo')" aria-expanded="true">
-                            <h3>${document.getElementById("stateSelect").options[document.getElementById("stateSelect").selectedIndex].text}</h3>
+                            <h3>${stateName}</h3>
                             <button class="toggle-section"><i class="fas fa-chevron-down"></i></button>
                         </div>
                         <div class="section-content">
+                            ${advanceWarning}
                             <p><strong>Rate Cap:</strong> ${data.rateCap}</p>
                             <p><strong>Requires IPA:</strong> ${data.requiresIPA} <span class="tooltip">?<span class="tooltiptext">Independent Professional Advice is required in some states to ensure the client understands the transaction.</span></span></p>
                             <p><strong>Requires Aff/Dec:</strong> ${affDecDisplay} <span class="tooltip">?<span class="tooltiptext">'Aff' means an Affidavit is required; 'Dec' means a Declaration is required.</span></span></p>
